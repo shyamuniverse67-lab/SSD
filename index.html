@@ -54,15 +54,23 @@
     }
   }
 
-  async function checkAdmin() {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (user && user.email === "youradmin@email.com") {
-      document.getElementById("adminPanel").style.display = "block";
-    }
-
-    loadPosts();
+  
   }
+  async function checkAdmin() {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  console.log("Current User:", user);
+
+  if (user && user.email === "youradmin@email.com") {
+    console.log("Admin detected");
+    document.getElementById("adminPanel").style.display = "block";
+  } else {
+    console.log("Not admin");
+  }
+
+  loadPosts();
+}
+
 
   async function createPost() {
     const title = document.getElementById("title").value;
@@ -104,3 +112,4 @@
 
 </body>
 </html>
+
